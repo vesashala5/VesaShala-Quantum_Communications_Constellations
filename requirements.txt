@@ -1,0 +1,7 @@
+numpy
+scipy
+networkx
+matplotlib
+seaborn
+sgp4
+pygmo
