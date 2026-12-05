@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+# kopje rezervë të ndërmjetme (të mëdha, nuk nevojiten)
+solver/results/archive_phase4.npz
+solver/results/archive_refine1.npz
+solver/results/archive_plateau1.npz
+solver/results/archive_plateau2.npz

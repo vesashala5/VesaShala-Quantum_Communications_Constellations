@@ -1,7 +1,7 @@
-numpy
-scipy
-networkx
-matplotlib
-seaborn
-sgp4
-pygmo
+numpy==2.5.5
+scipy==1.18.1
+networkx==3.7
+matplotlib==3.11.2
+seaborn==0.13.2
+sgp4==2.27
+numba==0.68.1
