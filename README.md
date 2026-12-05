@@ -4,28 +4,95 @@ Projekt në lëndën **Dizajni dhe Analiza e Algoritmeve**, bazuar në sfidën
 [SpOC 2: Quantum Communications Constellations](https://optimize.esa.int/challenge/spoc-2-quantum-communications-constellations/About)
 të Agjencisë Hapësinore Evropiane (ESA).
 
-## Përshkrimi i problemit
-Projektohen dy konstelacione satelitësh (Walker) dhe zgjidhen 4 pozicione rover-ash,
-me dy objektiva në konflikt:
-- **J1**: kostoja mesatare e rrugës më të shkurtër (Dijkstra) mes 7 anijeve dhe 4 rover-ave
-- **J2**: kostoja e satelitëve
+**Rezultati:** piket **−6454.44** (të verifikuara me kodin zyrtar të ESA-s), që do të ishte
+**vendi i 2-të** në renditjen botërore (1. fcmaes −6466.65, 3. Symbolicinfo −6451.44, 4. ML Actonauts −6444.77).
 
-Rezultati vlerësohet me **hypervolume** (pika e referimit [1.2, 1.4]).
+![Fronti Pareto](solver/results/fronti_pareto.png)
+
+## Problemi
+Projektohen dy konstelacione satelitësh (Walker) rreth planetit dhe zgjidhen 4 rover-a nga 100 pozicione.
+Vendimi ka 20 variabla:
+
+| Indekset | Kuptimi |
+|---|---|
+| 0–4 | Walker 1: a, e, i, w, η₁ (gjysmëboshti, ekscentriciteti, pjerrësia, argumenti i perigjeut, η₁ = parametri i cilësisë/kostos) |
+| 5–9 | Walker 2: a, e, i, w, η₂ |
+| 10–12 | Walker 1: S (plane), P (satelitë për plan), F (faza) |
+| 13–15 | Walker 2: S, P, F |
+| 16–19 | indekset e 4 rover-ave (0–99) |
+
+Dy objektiva (minimizim):
+- **J1** – kostoja mesatare e rrugës më të shkurtër (Dijkstra) nga 7 anijet tek 4 rover-at, mesatarja mbi 10 epoka (rrjeta ka 11 epoka në 10 vjet; e para nuk llogaritet në J1).
+- **J2** – kostoja e satelitëve: (η₁·N₁ + η₂·N₂) / 10⁵.
+
+Dy kufizime: rover-at të paktën 3000 km larg njëri-tjetrit; satelitët të paktën 50 km larg.
+Dorëzohen deri në 100 zgjidhje; piket = −hypervolume × 10000 me pikën e referimit (1.2, 1.4).
+
+## Instalimi (Windows)
+```powershell
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+```
+(Python 3.12+, testuar me 3.14; `pykep` nuk nevojitet – zëvendësohet nga `src/pykep_compat.py`.)
+
+## Ekzekutimi
+Të gjitha komandat ekzekutohen nga rrënja e projektit:
+
+| Komanda | Çfarë bën | Koha |
+|---|---|---|
+| `.venv\Scripts\python main.py demo` | vlerëson 100 zgjidhjet me kodin **zyrtar** të ESA-s, tregon piket, renditjen dhe ruan grafikun | ~30 s |
+| `.venv\Scripts\python main.py algoritmet` | krahason algoritmet (kohë + rezultat i njëjtë): vlerësuesi, rover-at, hypervolume | ~10 s |
+| `.venv\Scripts\python main.py kerko --minuta 10` | vazhdon kërkimin (MAP-Elites) dhe rieksporton zgjidhjen | sa minuta jepen |
+| `.venv\Scripts\python main.py eksporto` | zgjedh 100 pikat optimale nga arkivi → `solver/results/submission.json` | ~30 s |
+| `.venv\Scripts\python main.py verifiko` | verifikon të gjitha pikat e arkivit | ~2 min |
+
+## Algoritmet dhe kompleksiteti
+
+| Hapi | Algoritmi | Kompleksiteti | Matje (`main.py algoritmet`) |
+|---|---|---|---|
+| Vlerësimi i J1 | Dijkstra me matricë të dendur, i kompiluar me numba; gjeometria ruhet (cache) | O(E·V²) për E epoka, V nyje | ~500× më shpejt se kodi i ESA-s (një matje, ndryshon sipas kompjuterit), rezultat identik |
+| Zgjedhja e 4 rover-ave | 7 Dijkstra nga anijet → kostoja e çdo rover-i; **branch and bound** me prerje `shuma + mbeten·S_min ≥ më_e_mira` | O(n⁴) në rastin më të keq, praktikisht shumë më pak | ~1700–2000× më shpejt se numërimi i plotë (që kapërcen çiftet e papajtueshme; C(100,4) = 3.9 milion kombinime gjithsej) |
+| Zgjedhja e 100 pikave | **programim dinamik** + **convex hull trick** | O(k·n) në vend të O(k·n²) | ~30× më shpejt për n = 2000, i njëjti optimum |
+| Kërkimi global | algoritëm evolucionar me arkiv Pareto + **MAP-Elites** (një “nishe” për çdo N₁+N₂) | — | shih tabelën më poshtë |
+
+## Ecuria e rezultatit
+
+| Faza | Metoda | Piket |
+|---|---|---|
+| 0 | random search (greedy: −5611) | −5652 |
+| 2 | sweep i η-ve | −5856 |
+| 3 | rover-a optimale (branch and bound) | −6082.6 |
+| 4 | kërkim evolucionar (90 min) | −6428.8 |
+| 5a | rafinim lokal (1+1)-ES | −6429.3 |
+| 5b | MAP-Elites në “pllajë” (2 orë) | **−6454.4** |
+| 6 | zgjedhja optimale e 100 pikave + verifikimi zyrtar | **−6454.4** |
 
 ## Struktura e projektit
 ```
-├── data/spoc2/constellations/   # rovers.txt (100 pozicione rover-ash)
+├── main.py                       # pika hyrëse (demo, algoritmet, kerko, eksporto, verifiko)
+├── data/spoc2/constellations/    # rovers.txt (100 pozicione rover-ash)
 ├── src/
-│   ├── constellations_udp.py    # kodi zyrtar i vlerësimit nga ESA
-│   └── pykep_compat.py          # shtresë përputhshmërie për pykep 3
-├── notebooks/                   # notebook-u i Kaggle
-├── requirements.txt
-└── README.md
+│   ├── constellations_udp.py     # kodi ZYRTAR i vlerësimit nga ESA (i pandryshuar)
+│   ├── pykep_compat.py           # shtresë përputhshmërie në vend të pykep
+│   ├── setup_env.py              # mjedisi (1 thread BLAS, pykep, matplotlib bosh)
+│   ├── numba_evaluator.py        # vlerësuesi i shpejtë (Dijkstra i dendur)
+│   ├── geometry_cache.py         # gjeometria e ruajtur për sweep të η-ve
+│   ├── rover_optimal.py          # kostoja e rover-ave + branch and bound
+│   ├── hv_select.py              # DP + convex hull trick për 100 pikat
+│   ├── fast_evaluator.py, pareto.py, rover_selection.py   # versionet e para
+├── solver/
+│   ├── baselines/, heuristics/   # random search, greedy (fazat e para)
+│   ├── eta_sweep_test.py         # faza 2
+│   ├── rover_rescore.py          # faza 3
+│   ├── search.py                 # faza 4: kërkimi evolucionar
+│   ├── refine.py                 # faza 5a: rafinimi lokal
+│   ├── plateau.py                # faza 5b: MAP-Elites
+│   ├── export_submission.py      # faza 6: 100 pikat + verifikimi + JSON
+│   └── results/                  # arkivat (.npz), log-et, submission.json, grafikët
+├── verify_*.py, benchmark_evaluator.py   # testet e saktësisë dhe shpejtësisë
+└── notebooks/                    # notebook-u i Kaggle
 ```
-
-## Rezultatet e para
-- Kodi origjinal: ~0.55 s për vlerësim (N = 51), ~10.4 s (N = 211)
-- Koha rritet afërsisht me **O(N² log N)**, e konfirmuar eksperimentalisht
 
 ## Burimet
 - Kodi i vlerësimit dhe të dhënat: [esa/SpOC2](https://github.com/esa/SpOC2)
+- U konsultua tutoriali i [fcmaes](https://dietmarwo.github.io/fast-cma-es/tutorials/ESAChallenge.html) (vendi i 1-rë); kodi i tyre nuk u kopjua.
