@@ -107,7 +107,7 @@ def demo(a):
     piket = -hv_2d(O[:, :2]) * 1e4
     print(f"U krye per {time.time() - t:.0f} s. Zgjidhje te pavlefshme (kufizimet): {pavl}")
     print(f"\n  PIKET (-hypervolume x 10000) = {piket:.3f}\n")
-    tab = sorted(RENDITJA + [("** NE (ky projekt) **", piket)], key=lambda t: t[1])
+    tab = sorted(RENDITJA + [("** VESA (ky projekt) **", piket)], key=lambda t: t[1])
     for k, (emri, p) in enumerate(tab, 1):
         print(f"  {k}. {emri:<24s} {p:10.3f}")
     F_ark = None
