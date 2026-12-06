@@ -4,7 +4,7 @@ Projekt në lëndën **Dizajni dhe Analiza e Algoritmeve**, bazuar në sfidën
 [SpOC 2: Quantum Communications Constellations](https://optimize.esa.int/challenge/spoc-2-quantum-communications-constellations/About)
 të Agjencisë Hapësinore Evropiane (ESA).
 
-**Rezultati:** piket **-6466.246** (të verifikuara me kodin zyrtar të ESA-s), që do të ishte
+**Rezultati:** piket **−6466.246** (të verifikuara me kodin zyrtar të ESA-s), që do të ishte
 **vendi i 2-të** në renditjen botërore (1. fcmaes −6466.65, 3. Symbolicinfo −6451.44, 4. ML Actonauts −6444.77).
 
 ![Fronti Pareto](solver/results/fronti_pareto.png)
