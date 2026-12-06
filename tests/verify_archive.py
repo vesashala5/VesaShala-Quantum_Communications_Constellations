@@ -1,6 +1,6 @@
 """Verifikon arkivin e kerkimit: cdo pike me NumbaEvaluator, nje mostra me kodin zyrtar te ESA-s.
 
-Perdorimi:  .venv/Scripts/python verify_archive.py [rruga_e_arkivit] [n_zyrtare]
+Perdorimi:  .venv/Scripts/python tests/verify_archive.py [rruga_e_arkivit] [n_zyrtare]
 """
 import sys
 import numpy as np

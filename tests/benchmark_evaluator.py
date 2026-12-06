@@ -1,6 +1,6 @@
 """Krahason kohen e vleresimit: ESA zyrtar vs fast_evaluator (numpy) vs NumbaEvaluator.
 
-Perdorimi:  .venv/Scripts/python benchmark_evaluator.py
+Perdorimi:  .venv/Scripts/python tests/benchmark_evaluator.py
 """
 import sys
 import time

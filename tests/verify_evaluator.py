@@ -1,7 +1,7 @@
 """Verifikon qe NumbaEvaluator jep te njejtat vlera si udp.fitness zyrtar i ESA-s.
 
 Perdorimi (nga rrenja e projektit):
-    .venv/Scripts/python verify_evaluator.py [n_zgjidhje] [n_procese]
+    .venv/Scripts/python tests/verify_evaluator.py [n_zgjidhje] [n_procese]
 """
 import sys
 import time

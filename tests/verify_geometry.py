@@ -1,7 +1,7 @@
 """Verifikon qe sweep-i i eta-ve (Gjeometria) jep te njejtat vlera si NumbaEvaluator,
 dhe mat sa me shpejt eshte nje pike e frontit me sweep sesa me vleresim te plote.
 
-Perdorimi:  .venv/Scripts/python verify_geometry.py [n_gjeometri]
+Perdorimi:  .venv/Scripts/python tests/verify_geometry.py [n_gjeometri]
 """
 import sys
 import time

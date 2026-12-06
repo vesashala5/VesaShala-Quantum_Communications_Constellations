@@ -91,7 +91,7 @@ Të gjitha komandat ekzekutohen nga rrënja e projektit:
 │   ├── plateau.py                # faza 5b: MAP-Elites
 │   ├── export_submission.py      # faza 6: 100 pikat + verifikimi + JSON
 │   └── results/                  # arkivat (.npz), log-et, submission.json, grafikët
-├── verify_*.py, benchmark_evaluator.py   # testet e saktësisë dhe shpejtësisë
+├── tests/                        # testet e saktësisë dhe shpejtësisë (verify_*.py, benchmark_evaluator.py)
 └── notebooks/                    # notebook-u i Kaggle
 ```
 

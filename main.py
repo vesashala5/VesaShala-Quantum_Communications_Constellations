@@ -243,7 +243,7 @@ def main():
     elif a.komanda == "eksporto":
         ekzekuto(["solver/export_submission.py"])
     elif a.komanda == "verifiko":
-        ekzekuto(["verify_archive.py", ARKIVI, "5"])
+        ekzekuto(["tests/verify_archive.py", ARKIVI, "5"])
 
 
 if __name__ == "__main__":

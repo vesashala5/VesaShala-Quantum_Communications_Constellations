@@ -1,6 +1,6 @@
 """Vleresuesi numba per SpOC 2 - Quantum Communications Constellations.
 
-Jep te njejtat rezultate si udp.fitness i ESA-s (verifikuar ne verify_evaluator.py),
+Jep te njejtat rezultate si udp.fitness i ESA-s (verifikuar ne tests/verify_evaluator.py),
 por shume me shpejt:
   1) Grafi per cdo epoke ndertohet ne nje cikel te kompiluar (numba), pa matrica te perkohshme.
   2) Dijkstra "e dendur" O(N^2) ne numba, vetem nga 4 rover-at (grafi eshte i padrejtuar).

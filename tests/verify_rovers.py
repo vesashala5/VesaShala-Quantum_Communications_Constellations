@@ -3,7 +3,7 @@
      vetem kur rruga e sakte kalon neper nje rover tjeter (kufi i siperm).
   2) Asnje nga 4-shet e rastesishme nuk e mund 4-shen e zgjedhur.
 
-Perdorimi:  .venv/Scripts/python verify_rovers.py [n_konstelacione]
+Perdorimi:  .venv/Scripts/python tests/verify_rovers.py [n_konstelacione]
 """
 import sys
 import time
