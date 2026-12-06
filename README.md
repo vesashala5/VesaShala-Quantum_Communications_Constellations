@@ -67,6 +67,7 @@ Të gjitha komandat ekzekutohen nga rrënja e projektit:
 | 5b | MAP-Elites në “pllajë” (2 orë) | **−6454.4** |
 | 6 | zgjedhja optimale e 100 pikave + verifikimi zyrtar | **−6454.4** |
 | 7 | MAP-Elites, 20 minuta më shumë | **−6455.5** |
+| 8 | MAP-Elites, 5 orë më shumë | **−6466.246** |
 
 ## Struktura e projektit
 ```

@@ -164,6 +164,10 @@ def main():
 
         # Fundi: sweep nen 1000 per 3 me te mirat e cdo nishe, dhe shtimi ne arkiv
         kandidate = [z for lst in nishet.d.values() for _, z in lst[:3]]
+        F1000 = np.array([[lst[0][0], n / 100] for n, lst in nishet.d.items()])
+        _, hv_para = zgjidh_k(np.vstack([ark.F, F1000]), 100)
+        print(f"Para sweep-it (vetem eta = 1000): piket = {-hv_para * 1e4:.2f}", flush=True)
+        print(f"Sweep i eta-ve (250..1000) per {len(kandidate)} konstelacionet me te mira...", flush=True)
         for out in pool.imap_unordered(sweep_poshte, kandidate):
             if out:
                 ark.shto([z for z, _, _ in out], [[j1, j2] for _, j1, j2 in out])
@@ -174,6 +178,7 @@ def main():
                 ark.shto([zz], [[f, n / 100]])
     ark.ruaj(ARKIVI)
     _, hv = zgjidh_k(ark.F, 100)
+    print(f"Pas sweep-it: piket = {-hv * 1e4:.2f}  (sweep-i i eta-ve shtoi {(hv - hv_para) * 1e4:.2f} pike)", flush=True)
     print(f"FUND: arkivi {len(ark.X)}, piket(100, optimale) = {-hv * 1e4:.2f}", flush=True)
 
 
