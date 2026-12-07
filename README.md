@@ -5,7 +5,8 @@ Projekt në lëndën **Dizajni dhe Analiza e Algoritmeve**, bazuar në sfidën
 të Agjencisë Hapësinore Evropiane (ESA).
 
 **Rezultati:** piket **−6466.246** (të verifikuara me kodin zyrtar të ESA-s), që do të ishte
-**vendi i 2-të** në renditjen botërore (1. fcmaes −6466.65, 3. Symbolicinfo −6451.44, 4. ML Actonauts −6444.77).
+**vendi i 2-të** në renditjen botërore, vetëm 0.40 pikë pas vendit të 1-rë
+(1. fcmaes −6466.65, 3. Symbolicinfo −6451.44, 4. ML Actonauts −6444.77; renditja publike më 21.11.2026).
 
 ![Fronti Pareto](solver/results/fronti_pareto.png)
 
@@ -15,7 +16,7 @@ Vendimi ka 20 variabla:
 
 | Indekset | Kuptimi |
 |---|---|
-| 0–4 | Walker 1: a, e, i, w, η₁ (gjysmëboshti, ekscentriciteti, pjerrësia, argumenti i perigjeut, η₁ = parametri i cilësisë/kostos) |
+| 0–4 | Walker 1: a, e, i, w, η₁ (gjysmëboshti, ekscentriciteti, pjerrësia, argumenti i perigjeut, η₁ = cilësia e satelitëve, 1–1000) |
 | 5–9 | Walker 2: a, e, i, w, η₂ |
 | 10–12 | Walker 1: S (plane), P (satelitë për plan), F (faza) |
 | 13–15 | Walker 2: S, P, F |
@@ -30,6 +31,8 @@ Dorëzohen deri në 100 zgjidhje; piket = −hypervolume × 10000 me pikën e re
 
 ## Instalimi (Windows)
 ```powershell
+git clone https://github.com/vesashala5/VesaShala-Quantum_Communications_Constellations.git
+cd VesaShala-Quantum_Communications_Constellations
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 ```
@@ -42,16 +45,28 @@ Të gjitha komandat ekzekutohen nga rrënja e projektit:
 |---|---|---|
 | `.venv\Scripts\python main.py demo` | vlerëson 100 zgjidhjet me kodin **zyrtar** të ESA-s, tregon piket, renditjen dhe ruan grafikun | ~30 s |
 | `.venv\Scripts\python main.py algoritmet` | krahason algoritmet (kohë + rezultat i njëjtë): vlerësuesi, rover-at, hypervolume | ~10 s |
-| `.venv\Scripts\python main.py kerko --minuta 10` | vazhdon kërkimin (MAP-Elites) dhe rieksporton zgjidhjen | sa minuta jepen |
+| `.venv\Scripts\python main.py verifiko` | verifikon të gjitha pikat e arkivit (5 prej tyre edhe me kodin zyrtar) | ~10 s |
 | `.venv\Scripts\python main.py eksporto` | zgjedh 100 pikat optimale nga arkivi → `solver/results/submission.json` | ~30 s |
-| `.venv\Scripts\python main.py verifiko` | verifikon të gjitha pikat e arkivit | ~2 min |
+| `.venv\Scripts\python main.py kerko --minuta 10` | vazhdon kërkimin (MAP-Elites) dhe rieksporton zgjidhjen | sa minuta jepen |
+
+`kerko` i ndryshon skedarët në `solver/results/` (arkivi, nishet, `submission.json`).
+Nëse rezultati nuk përmirësohet, kthehen me `git restore solver/results`.
+
+### Testet
+| Komanda | Çfarë kontrollon | Koha |
+|---|---|---|
+| `.venv\Scripts\python tests/verify_evaluator.py` | vlerësuesi numba jep të njëjtat J1, J2 si kodi zyrtar i ESA-s (1000 zgjidhje të rastësishme; për provë të shpejtë: `tests/verify_evaluator.py 20`) | ~8 min |
+| `.venv\Scripts\python tests/verify_geometry.py` | sweep-i i η-ve (gjeometria e ruajtur) jep të njëjtat vlera | ~5 s |
+| `.venv\Scripts\python tests/verify_rovers.py` | branch and bound gjen 4 rover-at optimalë (asnjë 4-she e rastësishme nuk e mund) | ~5 s |
+| `.venv\Scripts\python tests/verify_archive.py` | të gjitha pikat e arkivit janë të vlefshme | ~5 s |
+| `.venv\Scripts\python tests/benchmark_evaluator.py` | koha: ESA kundrejt numpy kundrejt numba | ~20 s |
 
 ## Algoritmet dhe kompleksiteti
 
 | Hapi | Algoritmi | Kompleksiteti | Matje (`main.py algoritmet`) |
 |---|---|---|---|
-| Vlerësimi i J1 | Dijkstra me matricë të dendur, i kompiluar me numba; gjeometria ruhet (cache) | O(E·V²) për E epoka, V nyje | ~500× më shpejt se kodi i ESA-s (një matje, ndryshon sipas kompjuterit), rezultat identik |
-| Zgjedhja e 4 rover-ave | 7 Dijkstra nga anijet → kostoja e çdo rover-i; **branch and bound** me prerje `shuma + mbeten·S_min ≥ më_e_mira` | O(n⁴) në rastin më të keq, praktikisht shumë më pak | ~1700–2000× më shpejt se numërimi i plotë (që kapërcen çiftet e papajtueshme; C(100,4) = 3.9 milion kombinime gjithsej) |
+| Vlerësimi i J1 | Dijkstra me matricë të dendur, i kompiluar me numba; gjeometria ruhet (cache) | O(E·V²) për E epoka, V nyje | ~450–800× më shpejt se kodi i ESA-s (ndryshon sipas kompjuterit dhe madhësisë), rezultat identik |
+| Zgjedhja e 4 rover-ave | 7 Dijkstra nga anijet → kostoja e çdo rover-i; **branch and bound** me prerje `shuma + mbeten·S_min ≥ më_e_mira` | O(n⁴) në rastin më të keq, praktikisht shumë më pak | ~1600–2000× më shpejt se numërimi i plotë (që kapërcen çiftet e papajtueshme; C(100,4) = 3.9 milion kombinime gjithsej) |
 | Zgjedhja e 100 pikave | **programim dinamik** + **convex hull trick** | O(k·n) në vend të O(k·n²) | ~30× më shpejt për n = 2000, i njëjti optimum |
 | Kërkimi global | algoritëm evolucionar me arkiv Pareto + **MAP-Elites** (një “nishe” për çdo N₁+N₂) | — | shih tabelën më poshtë |
 
@@ -60,18 +75,23 @@ Të gjitha komandat ekzekutohen nga rrënja e projektit:
 | Faza | Metoda | Piket |
 |---|---|---|
 | 0 | random search (greedy: −5611) | −5652 |
+| 1 | vlerësuesi i shpejtë (numpy, 127× më shpejt) – nuk ndryshon piket, por e bën kërkimin të mundshëm | — |
 | 2 | sweep i η-ve | −5856 |
 | 3 | rover-a optimale (branch and bound) | −6082.6 |
 | 4 | kërkim evolucionar (90 min) | −6428.8 |
 | 5a | rafinim lokal (1+1)-ES | −6429.3 |
-| 5b | MAP-Elites në “pllajë” (2 orë) | **−6454.4** |
-| 6 | zgjedhja optimale e 100 pikave + verifikimi zyrtar | **−6454.4** |
-| 7 | MAP-Elites, 20 minuta më shumë | **−6455.5** |
-| 8 | MAP-Elites, 5 orë më shumë | **−6466.246** |
+| 5b | MAP-Elites në “pllajë” (2 orë) | −6454.4 |
+| 6 | zgjedhja optimale e 100 pikave + verifikimi zyrtar | −6454.4 |
+| 7 | MAP-Elites, 20 minuta më shumë | −6455.5 |
+| 8 | MAP-Elites, 5 orë më shumë (sweep-i përfundimtar i η-ve shtoi ~1.4 pikë) | **−6466.2** |
+
+Grafikët e frontit për çdo hap ruhen në `solver/results/` (`fronti_pareto_6455.png`, `fronti_pareto_6466.png`);
+ecuria minutë pas minute e kërkimit 5-orësh është në `solver/results/kerko_5h_log.txt`.
 
 ## Struktura e projektit
 ```
 ├── main.py                       # pika hyrëse (demo, algoritmet, kerko, eksporto, verifiko)
+├── requirements.txt              # libraritë me versione të fiksuara
 ├── data/spoc2/constellations/    # rovers.txt (100 pozicione rover-ash)
 ├── src/
 │   ├── constellations_udp.py     # kodi ZYRTAR i vlerësimit nga ESA (i pandryshuar)
@@ -81,18 +101,23 @@ Të gjitha komandat ekzekutohen nga rrënja e projektit:
 │   ├── geometry_cache.py         # gjeometria e ruajtur për sweep të η-ve
 │   ├── rover_optimal.py          # kostoja e rover-ave + branch and bound
 │   ├── hv_select.py              # DP + convex hull trick për 100 pikat
-│   ├── fast_evaluator.py, pareto.py, rover_selection.py   # versionet e para
+│   └── fast_evaluator.py, pareto.py, rover_selection.py   # versionet e para (Kaggle)
 ├── solver/
-│   ├── baselines/, heuristics/   # random search, greedy (fazat e para)
+│   ├── baselines/, heuristics/   # random search, greedy (faza 0)
 │   ├── eta_sweep_test.py         # faza 2
 │   ├── rover_rescore.py          # faza 3
 │   ├── search.py                 # faza 4: kërkimi evolucionar
 │   ├── refine.py                 # faza 5a: rafinimi lokal
-│   ├── plateau.py                # faza 5b: MAP-Elites
+│   ├── plateau.py                # faza 5b, 7, 8: MAP-Elites
 │   ├── export_submission.py      # faza 6: 100 pikat + verifikimi + JSON
 │   └── results/                  # arkivat (.npz), log-et, submission.json, grafikët
-├── tests/                        # testet e saktësisë dhe shpejtësisë (verify_*.py, benchmark_evaluator.py)
-└── notebooks/                    # notebook-u i Kaggle
+├── tests/
+│   ├── verify_evaluator.py       # numba == ESA
+│   ├── verify_geometry.py        # sweep i η-ve == vlerësim i plotë
+│   ├── verify_rovers.py          # branch and bound == optimumi
+│   ├── verify_archive.py         # vlefshmëria e arkivit
+│   └── benchmark_evaluator.py    # matja e kohës
+└── notebooks/                    # notebook-u i Kaggle (vetëm për lexim; ka grafikët e fazave të para)
 ```
 
 ## Burimet
