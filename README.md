@@ -118,9 +118,10 @@ ecuria minutë pas minute e kërkimeve 5-orësh dhe 12-orësh është në `solve
 │   ├── verify_rovers.py          # branch and bound == optimumi
 │   ├── verify_archive.py         # vlefshmëria e arkivit
 │   └── benchmark_evaluator.py    # matja e kohës
-└── notebooks/                    # notebook-u i Kaggle (vetëm për lexim; ka grafikët e fazave të para)
+├── notebooks/                    # notebook-u i Kaggle (vetëm për lexim; ka grafikët e fazave të para)
+└── docs/                         # dokumentimi i projektit (Word)
 ```
 
 ## Burimet
 - Kodi i vlerësimit dhe të dhënat: [esa/SpOC2](https://github.com/esa/SpOC2)
-- U konsultua tutoriali i [fcmaes](https://dietmarwo.github.io/fast-cma-es/tutorials/ESAChallenge.html) (vendi i 1-rë); kodi i tyre nuk u kopjua.
+- U konsultua tutoriali i [fcmaes](https://dietmarwo.github.io/fast-cma-es/tutorials/ESAChallenge.html) (lideri i renditjes publike deri më 21.11.2026); kodi i tyre nuk u kopjua.
