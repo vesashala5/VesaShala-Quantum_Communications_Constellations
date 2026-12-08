@@ -89,6 +89,20 @@ Nëse rezultati nuk përmirësohet, kthehen me `git restore solver/results`.
 Grafikët e frontit për çdo hap ruhen në `solver/results/` (`fronti_pareto_6455.png`, `fronti_pareto_6466.png`, `fronti_pareto_6470.png`);
 ecuria minutë pas minute e kërkimeve 5-orësh dhe 12-orësh është në `solver/results/kerko_5h_log.txt` dhe `solver/results/kerko_12h_log.txt`.
 
+## Harta e roverave
+Nga 100 pozicionet e mundshme (`rovers.txt`), çdo zgjidhje zgjedh 4, që duhet të jenë **të paktën 3000 km** larg njëri-tjetrit.
+Harta tregon cilat 4-she u zgjodhën në 100 zgjidhjet finale:
+
+![Harta e roverave](solver/results/harta_e_roverave.png)
+
+- **Grupi A (0, 6, 37, 98)** është në **61 zgjidhje**, **grupi B (0, 13, 66, 98)** në **22**; gjithsej janë vetëm 11 grupe të ndryshme.
+- Rover-at e zgjedhur janë të shpërndarë anembanë planetit, prandaj e plotësojnë kufizimin e 3000 km:
+  distanca më e vogël mes tyre është 3248 km te grupi A dhe 3223 km te grupi B (me funksionin zyrtar të ESA-s).
+- Të gjithë rover-at e zgjedhur janë afër ekuatorit (gjerësia gjeografike mes −17° dhe +25°).
+- Grupin e secilës zgjidhje e zgjedh **branch and bound** (faza 3); grupi A doli më i miri për shumicën e konstelacioneve.
+
+Harta krijohet me `.venv\Scripts\python solver\harta_roverave.py` (disa sekonda).
+
 ## Struktura e projektit
 ```
 ├── main.py                       # pika hyrëse (demo, algoritmet, kerko, eksporto, verifiko)
@@ -111,6 +125,7 @@ ecuria minutë pas minute e kërkimeve 5-orësh dhe 12-orësh është në `solve
 │   ├── refine.py                 # faza 5a: rafinimi lokal
 │   ├── plateau.py                # faza 5b, 7, 8, 9: MAP-Elites
 │   ├── export_submission.py      # faza 6: 100 pikat + verifikimi + JSON
+│   ├── harta_roverave.py         # harta e roverave të zgjedhur
 │   └── results/                  # arkivat (.npz), log-et, submission.json, grafikët
 ├── tests/
 │   ├── verify_evaluator.py       # numba == ESA
