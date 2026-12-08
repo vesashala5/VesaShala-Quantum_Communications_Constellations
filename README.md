@@ -4,9 +4,9 @@ Projekt në lëndën **Dizajni dhe Analiza e Algoritmeve**, bazuar në sfidën
 [SpOC 2: Quantum Communications Constellations](https://optimize.esa.int/challenge/spoc-2-quantum-communications-constellations/About)
 të Agjencisë Hapësinore Evropiane (ESA).
 
-**Rezultati:** piket **−6466.246** (të verifikuara me kodin zyrtar të ESA-s), që do të ishte
-**vendi i 2-të** në renditjen botërore, vetëm 0.40 pikë pas vendit të 1-rë
-(1. fcmaes −6466.65, 3. Symbolicinfo −6451.44, 4. ML Actonauts −6444.77; renditja publike më 21.11.2026).
+**Rezultati:** piket **−6470.189** (të verifikuara me kodin zyrtar të ESA-s), që do të ishte
+**vendi i 1-rë** në renditjen botërore, 3.54 pikë para fcmaes
+(2. fcmaes −6466.65, 3. Symbolicinfo −6451.44, 4. ML Actonauts −6444.77; renditja publike më 21.11.2026).
 
 ![Fronti Pareto](solver/results/fronti_pareto.png)
 
@@ -83,10 +83,12 @@ Nëse rezultati nuk përmirësohet, kthehen me `git restore solver/results`.
 | 5b | MAP-Elites në “pllajë” (2 orë) | −6454.4 |
 | 6 | zgjedhja optimale e 100 pikave + verifikimi zyrtar | −6454.4 |
 | 7 | MAP-Elites, 20 minuta më shumë | −6455.5 |
-| 8 | MAP-Elites, 5 orë më shumë (sweep-i përfundimtar i η-ve shtoi ~1.4 pikë) | **−6466.2** |
+| 8 | MAP-Elites, 5 orë më shumë (sweep-i përfundimtar i η-ve shtoi ~1.4 pikë) | −6466.2 |
+| 9 | MAP-Elites, 12 orë më shumë (sweep-i përfundimtar i η-ve shtoi 0.55 pikë) | **−6470.2** |
 
-Grafikët e frontit për çdo hap ruhen në `solver/results/` (`fronti_pareto_6455.png`, `fronti_pareto_6466.png`);
+Grafikët e frontit për çdo hap ruhen në `solver/results/` (`fronti_pareto_6455.png`, `fronti_pareto_6466.png` , `fronti_pareto_6470.png`);
 ecuria minutë pas minute e kërkimit 5-orësh është në `solver/results/kerko_5h_log.txt`.
+ecuria minutë pas minute e kërkimit 12-orësh është në `solver/results/kerko_12h_log.txt`.
 
 ## Struktura e projektit
 ```
