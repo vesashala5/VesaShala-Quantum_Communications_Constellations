@@ -43,7 +43,7 @@ Të gjitha komandat ekzekutohen nga rrënja e projektit:
 
 | Komanda | Çfarë bën | Koha |
 |---|---|---|
-| `.venv\Scripts\python main.py demo` | vlerëson 100 zgjidhjet me kodin **zyrtar** të ESA-s, tregon piket, renditjen dhe ruan grafikun | ~30 s |
+| `.venv\Scripts\python main.py demo` | vlerëson 100 zgjidhjet me kodin **zyrtar** të ESA-s, tregon 3 zgjidhjet e para (`--shembuj N` për më shumë), piket, renditjen dhe ruan grafikun | ~30 s |
 | `.venv\Scripts\python main.py algoritmet` | krahason algoritmet (kohë + rezultat i njëjtë): vlerësuesi, rover-at, hypervolume | ~10 s |
 | `.venv\Scripts\python main.py verifiko` | verifikon të gjitha pikat e arkivit (5 prej tyre edhe me kodin zyrtar) | ~10 s |
 | `.venv\Scripts\python main.py eksporto` | zgjedh 100 pikat optimale nga arkivi → `solver/results/submission.json` | ~30 s |

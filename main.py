@@ -94,11 +94,6 @@ def demo(a):
         s = json.load(f)[0]
     X = s["decisionVector"]
     print(f"Skedari: {SUBMISSION}  ({len(X)} zgjidhje, 20 variabla secila)")
-    print("Shembull (zgjidhja 1):")
-    x = X[0]
-    print(f"  Walker 1: a={x[0]:.3f} e={x[1]:.3f} i={x[2]:.3f} w={x[3]:.3f} eta={x[4]:.1f}  S,P,F = {x[10:13]}")
-    print(f"  Walker 2: a={x[5]:.3f} e={x[6]:.3f} i={x[7]:.3f} w={x[8]:.3f} eta={x[9]:.1f}  S,P,F = {x[13:16]}")
-    print(f"  Rover-at: {x[16:]}")
     print(f"\nPo vleresohen te {len(X)} zgjidhjet me udp.fitness() (kodi zyrtar, ~30 s)...", flush=True)
     t = time.time()
     with mp.Pool(a.procese, initializer=_init_zyrtar) as pool:
@@ -106,6 +101,16 @@ def demo(a):
     pavl = int(np.sum((O[:, 2] > 0) | (O[:, 3] > 0)))
     piket = -hv_2d(O[:, :2]) * 1e4
     print(f"U krye per {time.time() - t:.0f} s. Zgjidhje te pavlefshme (kufizimet): {pavl}")
+    n = max(0, min(a.shembuj, len(X)))
+    if n:
+        print(f"\nShembuj (zgjidhjet 1-{n}; renditen nga komunikimi me i mire / me i shtrenjte):")
+    for k in range(n):
+        x = X[k]
+        n1, n2 = x[10] * x[11], x[13] * x[14]
+        print(f" Zgjidhja {k + 1}:  J1 = {O[k, 0]:.4f}  J2 = {O[k, 1]:.4f}  satelite = {n1} + {n2} = {n1 + n2}")
+        print(f"  Walker 1: a={x[0]:.3f} e={x[1]:.3f} i={x[2]:.3f} w={x[3]:.3f} eta={x[4]:.1f}  S,P,F = {x[10:13]}")
+        print(f"  Walker 2: a={x[5]:.3f} e={x[6]:.3f} i={x[7]:.3f} w={x[8]:.3f} eta={x[9]:.1f}  S,P,F = {x[13:16]}")
+        print(f"  Rover-at: {x[16:]}")
     print(f"\n  PIKET (-hypervolume x 10000) = {piket:.3f}\n")
     tab = sorted(RENDITJA + [("** VESA (ky projekt) **", piket)], key=lambda t: t[1])
     for k, (emri, p) in enumerate(tab, 1):
@@ -232,6 +237,7 @@ def main():
     ap.add_argument("--procese", type=int, default=3, help="procese paralele (RAM i vogel -> 3)")
     ap.add_argument("--minuta", type=float, default=10, help="kohezgjatja e kerkimit (komanda 'kerko')")
     ap.add_argument("--n_hv", type=int, default=2000, help="pika per demon e hypervolume-it")
+    ap.add_argument("--shembuj", type=int, default=3, help="sa zgjidhje te shfaqen ne 'demo' (0-100)")
     a = ap.parse_args()
     if a.komanda == "demo":
         demo(a)

@@ -56,6 +56,16 @@ def hv_2d(F):
     return hv
 
 
+def shkruaj_json(d, rruga):
+    """Shkruan JSON-in me nje zgjidhje (20 numra) per rresht, qe te lexohet lehte.
+    Permbajtja eshte e njejte me json.dump: ndryshon vetem renditja ne rreshta."""
+    vektoret = ",\n    ".join(json.dumps(x) for x in d["decisionVector"])
+    pjeset = [f'  "decisionVector": [\n    {vektoret}\n  ]']
+    pjeset += [f"  {json.dumps(k)}: {json.dumps(v)}" for k, v in d.items() if k != "decisionVector"]
+    with open(rruga, "w") as f:
+        f.write("[{\n" + ",\n".join(pjeset) + "\n}]\n")
+
+
 def kontrollo(X, procese=3):
     with mp.Pool(procese, initializer=_init) as pool:
         O = pool.map(vlereso_zyrtar, X)
@@ -80,8 +90,7 @@ def main():
          "name": "DAA - evolucionar + MAP-Elites",
          "description": "Kerkim evolucionar me arkiv Pareto, rover-a optimale (branch and bound), "
                         "MAP-Elites ne pllaje, zgjedhje optimale e 100 pikave (DP + convex hull trick)."}
-    with open(DALJA, "w") as f:
-        json.dump([d], f)
+    shkruaj_json(d, DALJA)
 
     # kontrolli perfundimtar: nga skedari, jo nga kujtesa
     with open(DALJA) as f:
