@@ -16,6 +16,7 @@ import time
 import multiprocessing as mp
 import numpy as np
 
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # rrenja e projektit: punon nga cdo folder
 sys.path.insert(0, 'src'); sys.path.insert(0, 'solver')
 import setup_env  # noqa: F401
 import search

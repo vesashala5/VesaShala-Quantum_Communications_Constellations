@@ -11,10 +11,12 @@ Perdorimi (nga rrenja):
     .venv/Scripts/python -u solver/export_submission.py
 """
 import json
+import os
 import sys
 import multiprocessing as mp
 import numpy as np
 
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # rrenja e projektit: punon nga cdo folder
 sys.path.insert(0, 'src'); sys.path.insert(0, 'solver')
 import setup_env  # noqa: F401
 from hv_select import zgjidh_k

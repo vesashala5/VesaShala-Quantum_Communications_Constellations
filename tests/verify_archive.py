@@ -2,8 +2,10 @@
 
 Perdorimi:  .venv/Scripts/python tests/verify_archive.py [rruga_e_arkivit] [n_zyrtare]
 """
+import os
 import sys
 import numpy as np
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # rrenja e projektit: punon nga cdo folder
 sys.path.insert(0, 'src')
 import setup_env  # noqa: F401
 from constellations_udp import constellation_udp

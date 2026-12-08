@@ -86,9 +86,8 @@ Nëse rezultati nuk përmirësohet, kthehen me `git restore solver/results`.
 | 8 | MAP-Elites, 5 orë më shumë (sweep-i përfundimtar i η-ve shtoi ~1.4 pikë) | −6466.2 |
 | 9 | MAP-Elites, 12 orë më shumë (sweep-i përfundimtar i η-ve shtoi 0.55 pikë) | **−6470.2** |
 
-Grafikët e frontit për çdo hap ruhen në `solver/results/` (`fronti_pareto_6455.png`, `fronti_pareto_6466.png` , `fronti_pareto_6470.png`);
-ecuria minutë pas minute e kërkimit 5-orësh është në `solver/results/kerko_5h_log.txt`.
-ecuria minutë pas minute e kërkimit 12-orësh është në `solver/results/kerko_12h_log.txt`.
+Grafikët e frontit për çdo hap ruhen në `solver/results/` (`fronti_pareto_6455.png`, `fronti_pareto_6466.png`, `fronti_pareto_6470.png`);
+ecuria minutë pas minute e kërkimeve 5-orësh dhe 12-orësh është në `solver/results/kerko_5h_log.txt` dhe `solver/results/kerko_12h_log.txt`.
 
 ## Struktura e projektit
 ```
@@ -110,7 +109,7 @@ ecuria minutë pas minute e kërkimit 12-orësh është në `solver/results/kerk
 │   ├── rover_rescore.py          # faza 3
 │   ├── search.py                 # faza 4: kërkimi evolucionar
 │   ├── refine.py                 # faza 5a: rafinimi lokal
-│   ├── plateau.py                # faza 5b, 7, 8: MAP-Elites
+│   ├── plateau.py                # faza 5b, 7, 8, 9: MAP-Elites
 │   ├── export_submission.py      # faza 6: 100 pikat + verifikimi + JSON
 │   └── results/                  # arkivat (.npz), log-et, submission.json, grafikët
 ├── tests/

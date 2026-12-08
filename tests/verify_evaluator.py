@@ -3,11 +3,13 @@
 Perdorimi (nga rrenja e projektit):
     .venv/Scripts/python tests/verify_evaluator.py [n_zgjidhje] [n_procese]
 """
+import os
 import sys
 import time
 import multiprocessing as mp
 import numpy as np
 
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # rrenja e projektit: punon nga cdo folder
 sys.path.insert(0, 'src')
 import setup_env  # noqa: F401  (duhet te jete i pari)
 from constellations_udp import constellation_udp

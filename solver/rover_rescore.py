@@ -6,9 +6,11 @@ Pikat e frontit verifikohen pastaj me vleresuesin e sakte (NumbaEvaluator).
 
 Perdorimi (nga rrenja):  .venv/Scripts/python solver/rover_rescore.py [n]
 """
+import os
 import sys
 import time
 import numpy as np
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # rrenja e projektit: punon nga cdo folder
 sys.path.insert(0, 'src')
 import setup_env  # noqa: F401
 from constellations_udp import constellation_udp

@@ -3,9 +3,11 @@ dhe mat sa me shpejt eshte nje pike e frontit me sweep sesa me vleresim te plote
 
 Perdorimi:  .venv/Scripts/python tests/verify_geometry.py [n_gjeometri]
 """
+import os
 import sys
 import time
 import numpy as np
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # rrenja e projektit: punon nga cdo folder
 sys.path.insert(0, 'src')
 import setup_env  # noqa: F401
 from constellations_udp import constellation_udp
